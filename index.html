@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Escolaris - Guía Didáctica Interactiva: Derechos Humanos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            darkblue: '#244b5a',
+                            brick: '#993921',
+                            lightblue: '#f0f8ff',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para animaciones fluidas */
+        .slide-transition {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-in-out;
+        }
+        .pulse-slow {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .glow-active {
+            box-shadow: 0 0 15px rgba(247, 190, 0, 0.6);
+        }
+        /* Ocultar barra de desplazamiento */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        /* Estilo para los botones de correspondencia */
+        .match-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        /* Efecto de volteo de tarjeta de palabra clave */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-escolaris-lightblue font-sans min-h-screen flex items-center justify-center p-2 md:p-6 overflow-hidden select-none">
+
+    <!-- Contenedor Principal Adaptable (Relación de aspecto optimizada para iframe en Canvas) -->
+    <div class="relative w-full max-w-5xl aspect-[16/10] bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-escolaris-darkblue flex flex-col justify-between">
+        
+        <!-- Encabezado Fijo del Colegio Escolaris -->
+        <header class="bg-escolaris-darkblue text-white px-6 py-3 flex justify-between items-center z-10">
+            <div class="flex items-center space-x-3">
+                <!-- Logotipo Simulado Escolaris -->
+                <div class="bg-escolaris-yellow p-1.5 rounded-lg flex items-center justify-center shadow-inner">
+                    <svg class="w-6 h-6 text-escolaris-darkblue" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                        <path d="M19.14 12.94L12 16.83l-7.14-3.89A2 2 0 002 14.65V17a2 2 0 001.12 1.78l8 4a2 2 0 001.76 0l8-4A2 2 0 0022 17v-2.35a2 2 0 00-.86-1.71z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide block uppercase leading-none">Escolaris</span>
+                    <span class="text-xs text-escolaris-yellow font-semibold tracking-wider">Colegio Online</span>
+                </div>
+            </div>
+            
+            <div class="text-right">
+                <span class="text-xs text-escolaris-lightblue block font-medium">Formación Ciudadana • 5° Primaria</span>
+                <span class="text-xs text-escolaris-yellow font-bold uppercase tracking-widest">Lección 9: Instituciones de DDHH</span>
+            </div>
+        </header>
+
+        <!-- Cuerpo de Diapositivas -->
+        <main class="relative flex-1 overflow-hidden bg-gradient-to-b from-white to-sky-50/50">
+            
+            <!-- CONTENEDOR FLUIDO DE LAS 12 DIAPOSITIVAS -->
+            <div id="slides-viewport" class="relative w-full h-full">
+
+                <!-- DIAPOSITIVA 1: PORTADA -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col md:flex-row items-center justify-center gap-8 slide-transition opacity-100 z-10" data-index="0">
+                    <div class="flex-1 space-y-4 text-center md:text-left">
+                        <span class="bg-[#db6015]/10 text-escolaris-orange font-bold text-xs px-3 py-1.5 rounded-full uppercase tracking-wider">¡Bienvenido Explorador!</span>
+                        <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-escolaris-darkblue leading-tight">
+                            Defensores de la <span class="text-escolaris-orange">Dignidad</span>
+                        </h1>
+                        <p class="text-gray-600 text-sm md:text-base max-w-md">
+                            ¡Hola! Hoy emprenderás un gran viaje para conocer a las súper instituciones que protegen y velan por los Derechos Humanos en nuestro país y el mundo entero. ¡Tu voz cuenta!
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2 justify-center md:justify-start">
+                            <span class="bg-escolaris-yellow/20 text-[#993921] font-semibold text-xs px-3 py-1 rounded-full border border-escolaris-yellow/50">Materia: Formación Ciudadana</span>
+                            <span class="bg-escolaris-darkblue/10 text-escolaris-darkblue font-semibold text-xs px-3 py-1 rounded-full border border-escolaris-darkblue/20">Grado: 5° Primaria</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex justify-center items-center">
+                        <div class="relative w-56 h-56 md:w-72 md:h-72 bg-gradient-to-tr from-escolaris-yellow/30 to-escolaris-orange/20 rounded-full flex items-center justify-center shadow-lg pulse-slow">
+                            <!-- SVG Ilustrativo: Escudo protector con comunidad y manos -->
+                            <svg class="w-40 h-40 text-escolaris-darkblue" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L3 6V12C3 17.52 7.03 22.56 12 24C16.97 22.56 21 17.52 21 12V6L12 2Z" fill="#244b5a" fill-opacity="0.15" stroke="#244b5a" stroke-width="2"/>
+                                <circle cx="12" cy="11" r="3" fill="#db6015"/>
+                                <path d="M7 18C7 15.33 10.33 14 12 14C13.67 14 17 15.33 17 18V19H7V18Z" fill="#f7be00"/>
+                                <path d="M12 6V8M12 14V16M9 10H15" stroke="#db6015" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 2: OBJETIVOS -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="1">
+                    <div class="text-center max-w-2xl mx-auto space-y-4">
+                        <span class="text-escolaris-orange font-bold text-xs uppercase tracking-widest block">Misión de Aprendizaje</span>
+                        <h2 class="text-3xl font-extrabold text-escolaris-darkblue">Nuestra Meta de Hoy 🎯</h2>
+                        <p class="text-gray-600 text-sm">Al completar esta guía digital interactiva, serás capaz de conquistar los siguientes logros:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                            <!-- Tarjeta Objetivo 1 -->
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-md flex flex-col items-center text-center space-y-3">
+                                <div class="bg-escolaris-orange/15 w-12 h-12 rounded-full flex items-center justify-center text-xl">🔍</div>
+                                <h3 class="font-bold text-sm text-escolaris-darkblue">Identificar</h3>
+                                <p class="text-xs text-gray-500">Reconocer las principales instituciones nacionales e internacionales de derechos humanos.</p>
+                            </div>
+                            <!-- Tarjeta Objetivo 2 -->
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-md flex flex-col items-center text-center space-y-3">
+                                <div class="bg-escolaris-yellow/20 w-12 h-12 rounded-full flex items-center justify-center text-xl">🤝</div>
+                                <h3 class="font-bold text-sm text-escolaris-darkblue">Comprender</h3>
+                                <p class="text-xs text-gray-500">Entender el rol fundamental que cumple cada institución al proteger tu integridad.</p>
+                            </div>
+                            <!-- Tarjeta Objetivo 3 -->
+                            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-md flex flex-col items-center text-center space-y-3">
+                                <div class="bg-escolaris-darkblue/10 w-12 h-12 rounded-full flex items-center justify-center text-xl">💪</div>
+                                <h3 class="font-bold text-sm text-escolaris-darkblue">Actuar</h3>
+                                <p class="text-xs text-gray-500">Saber a quién acudir en caso de ver un derecho vulnerado en tu vida cotidiana.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="2">
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="text-center space-y-2">
+                            <span class="text-escolaris-brick font-bold text-xs uppercase tracking-wider block">¡Pensemos Juntos! 🧠</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-escolaris-darkblue">¿Qué harías en esta situación?</h2>
+                        </div>
+
+                        <!-- Panel de situación interactiva -->
+                        <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 flex flex-col md:flex-row items-center gap-6">
+                            <div class="text-4xl md:text-5xl flex-shrink-0 animate-bounce">🏫🏡</div>
+                            <div class="space-y-3">
+                                <p class="text-gray-700 text-sm font-semibold italic bg-yellow-50 p-3 rounded-lg border-l-4 border-escolaris-yellow">
+                                    "Imaginas que estás en tu comunidad y notas que la escuela del barrio no cuenta con rampas ni accesos para un compañero nuevo que utiliza silla de ruedas..."
+                                </p>
+                                <p class="text-xs text-gray-500 font-medium">¿De quién es el deber de asegurar que este derecho a la accesibilidad se respete?</p>
+                                
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    <button onclick="revealActivationFeedback('correct')" class="bg-escolaris-darkblue hover:bg-escolaris-darkblue/90 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition duration-300 shadow">
+                                        De todos, liderados por el Estado e instituciones
+                                    </button>
+                                    <button onclick="revealActivationFeedback('incorrect')" class="bg-[#db6015]/10 hover:bg-[#db6015]/20 text-[#993921] text-xs font-bold py-2.5 px-4 rounded-xl transition duration-300">
+                                        Nadie, es problema del niño
+                                    </button>
+                                </div>
+                                
+                                <!-- Feedback de la interacción -->
+                                <div id="activation-feedback" class="hidden text-xs font-medium p-3 rounded-xl transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="3">
+                    <div class="max-w-4xl mx-auto space-y-6 text-center">
+                        <div class="space-y-2">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase tracking-wider block">Glosario Amigo 📖</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-escolaris-darkblue">Palabras Clave de la Lección</h2>
+                            <p class="text-gray-500 text-xs md:text-sm">¡Haz clic sobre cada tarjeta para girarla y descubrir el significado de cada palabra!</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                            <!-- Palabra 1 -->
+                            <div class="perspective h-40" onclick="flipCard(this)">
+                                <div class="flip-card-inner relative w-full h-full cursor-pointer bg-white rounded-2xl shadow-md border border-gray-100 flex items-center justify-center p-4">
+                                    <!-- Front -->
+                                    <div class="flip-card-front absolute inset-0 flex flex-col items-center justify-center p-4">
+                                        <div class="text-3xl mb-2">🛡️</div>
+                                        <h3 class="font-extrabold text-escolaris-darkblue text-lg">Garantía</h3>
+                                        <span class="text-[10px] text-escolaris-orange font-bold uppercase mt-2">Toca para descubrir</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back absolute inset-0 bg-escolaris-darkblue text-white rounded-2xl flex flex-col items-center justify-center p-4">
+                                        <h3 class="font-bold text-escolaris-yellow text-sm mb-2">Garantía</h3>
+                                        <p class="text-xs text-center text-gray-100">Es la protección o el escudo seguro que el Estado e instituciones nos dan para que nadie altere nuestros derechos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Palabra 2 -->
+                            <div class="perspective h-40" onclick="flipCard(this)">
+                                <div class="flip-card-inner relative w-full h-full cursor-pointer bg-white rounded-2xl shadow-md border border-gray-100 flex items-center justify-center p-4">
+                                    <!-- Front -->
+                                    <div class="flip-card-front absolute inset-0 flex flex-col items-center justify-center p-4">
+                                        <div class="text-3xl mb-2">⚠️</div>
+                                        <h3 class="font-extrabold text-escolaris-darkblue text-lg">Vulneración</h3>
+                                        <span class="text-[10px] text-escolaris-orange font-bold uppercase mt-2">Toca para descubrir</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back absolute inset-0 bg-[#993921] text-white rounded-2xl flex flex-col items-center justify-center p-4">
+                                        <h3 class="font-bold text-yellow-300 text-sm mb-2">Vulneración</h3>
+                                        <p class="text-xs text-center text-gray-100">Ocurre cuando alguien ignora, daña o no respeta uno o más de nuestros Derechos Humanos fundamentales.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Palabra 3 -->
+                            <div class="perspective h-40" onclick="flipCard(this)">
+                                <div class="flip-card-inner relative w-full h-full cursor-pointer bg-white rounded-2xl shadow-md border border-gray-100 flex items-center justify-center p-4">
+                                    <!-- Front -->
+                                    <div class="flip-card-front absolute inset-0 flex flex-col items-center justify-center p-4">
+                                        <div class="text-3xl mb-2">👤</div>
+                                        <h3 class="font-extrabold text-escolaris-darkblue text-lg">Ombudsman</h3>
+                                        <span class="text-[10px] text-escolaris-orange font-bold uppercase mt-2">Toca para descubrir</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="flip-card-back absolute inset-0 bg-[#db6015] text-white rounded-2xl flex flex-col items-center justify-center p-4">
+                                        <h3 class="font-bold text-white text-sm mb-2">Ombudsman</h3>
+                                        <p class="text-xs text-center text-gray-100">Es un término internacional para definir al "Defensor del Pueblo". En nuestro país lo conocemos como el Procurador (PDH).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 5: CONTENIDO PRINCIPAL -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="4">
+                    <div class="max-w-4xl mx-auto space-y-4">
+                        <div class="text-center space-y-1">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase tracking-wider block">Nuestros Héroes Institucionales</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-escolaris-darkblue">¿Quién nos defiende? 🛡️</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                            <!-- PDH -->
+                            <div class="bg-white p-4 rounded-2xl border-t-4 border-escolaris-orange shadow-md space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-[#db6015] text-base">1. La PDH</span>
+                                    <span class="text-xs font-semibold bg-[#db6015]/10 text-escolaris-orange py-0.5 px-2 rounded">Guatemala</span>
+                                </div>
+                                <p class="font-bold text-xs text-escolaris-darkblue">Procuraduría de los Derechos Humanos</p>
+                                <p class="text-[11px] text-gray-500 leading-relaxed">
+                                    Es la institución del Estado encargada de supervisar que la administración pública cumpla con los DDHH. Su máxima autoridad es el Procurador.
+                                </p>
+                            </div>
+
+                            <!-- UNICEF -->
+                            <div class="bg-white p-4 rounded-2xl border-t-4 border-escolaris-yellow shadow-md space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-[#f7be00] text-base">2. UNICEF</span>
+                                    <span class="text-xs font-semibold bg-escolaris-yellow/20 text-[#244b5a] py-0.5 px-2 rounded">Global</span>
+                                </div>
+                                <p class="font-bold text-xs text-escolaris-darkblue">Fondo de las Naciones Unidas para la Infancia</p>
+                                <p class="text-[11px] text-gray-500 leading-relaxed">
+                                    Es mundial. Vela por la salud, educación e igualdad de niños y niñas, asegurándose de que crezcan felices y seguros.
+                                </p>
+                            </div>
+
+                            <!-- ONU -->
+                            <div class="bg-white p-4 rounded-2xl border-t-4 border-[#244b5a] shadow-md space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-[#244b5a] text-base">3. La ONU</span>
+                                    <span class="text-xs font-semibold bg-[#244b5a]/10 text-escolaris-darkblue py-0.5 px-2 rounded">Internacional</span>
+                                </div>
+                                <p class="font-bold text-xs text-escolaris-darkblue">Organización de las Naciones Unidas</p>
+                                <p class="text-[11px] text-gray-500 leading-relaxed">
+                                    Agrupa a la mayoría de países de la Tierra. Fue la creadora de la Declaración Universal de los Derechos Humanos en 1948.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 6: EXPLORACIÓN VISUAL -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="5">
+                    <div class="max-w-4xl mx-auto space-y-3">
+                        <div class="text-center">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase block">Explora el Mapa Virtual 📍</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-escolaris-darkblue">Nuestra Comunidad Segura</h2>
+                            <p class="text-xs text-gray-500">Haz clic sobre los círculos brillantes en el mapa interactivo para investigar sus funciones.</p>
+                        </div>
+
+                        <!-- Panel de mapa interactivo -->
+                        <div class="relative bg-gradient-to-br from-indigo-900 to-slate-950 rounded-2xl p-4 shadow-xl border border-indigo-950 flex flex-col md:flex-row gap-4 items-center h-[260px] md:h-[300px]">
+                            
+                            <!-- Canvas/Diseño del Mapa -->
+                            <div class="relative flex-1 w-full h-full bg-slate-900/40 rounded-xl overflow-hidden flex items-center justify-center border border-indigo-900/40">
+                                <!-- Ilustración simplificada de fondo con SVG -->
+                                <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 200" fill="none">
+                                    <path d="M10 180 C100 80, 200 120, 390 10" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <circle cx="50" cy="50" r="30" fill="#db6015" fill-opacity="0.2"/>
+                                    <circle cx="340" cy="150" r="25" fill="#f7be00" fill-opacity="0.2"/>
+                                    <path d="M0 100 H400 M200 0 V200" stroke="#334155" stroke-width="1"/>
+                                </svg>
+
+                                <!-- Puntos de Interés Interactivos -->
+                                <!-- Escuela (Educación) -->
+                                <button onclick="exploreFeature('escuela')" class="absolute top-[20%] left-[25%] bg-escolaris-yellow w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 active:scale-90 transition-transform pulse-slow border-2 border-white">
+                                    🏫
+                                </button>
+                                <!-- Oficina PDH (Protección) -->
+                                <button onclick="exploreFeature('pdh_office')" class="absolute top-[50%] left-[50%] bg-[#db6015] w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 active:scale-90 transition-transform pulse-slow border-2 border-white">
+                                    🏢
+                                </button>
+                                <!-- Comunidad / Hogar -->
+                                <button onclick="exploreFeature('hogar')" class="absolute bottom-[20%] right-[20%] bg-blue-500 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 active:scale-90 transition-transform pulse-slow border-2 border-white">
+                                    🏡
+                                </button>
+                            </div>
+
+                            <!-- Panel de Descripción -->
+                            <div class="w-full md:w-64 bg-slate-900 rounded-xl p-4 text-white h-full flex flex-col justify-center border border-indigo-800">
+                                <div id="explore-title" class="text-escolaris-yellow font-extrabold text-sm mb-2">💡 ¿Qué hay en el mapa?</div>
+                                <div id="explore-text" class="text-xs text-gray-300 leading-relaxed">
+                                    Haz clic en cualquiera de las instituciones del mapa digital para analizar su función directa en la protección ciudadana.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 7: ACTIVIDAD DE COMPRENSIÓN (Relación por Toque) -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="6">
+                    <div class="max-w-4xl mx-auto space-y-3">
+                        <div class="text-center">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase block">Actividad 1: Relacionar 🧩</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-escolaris-darkblue">Une la Institución con su Súper Poder</h2>
+                            <p class="text-xs text-gray-500">Toca primero una <span class="text-escolaris-orange font-bold">Institución</span> a la izquierda y luego su <span class="text-escolaris-darkblue font-bold">Súper Poder</span> a la derecha.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6 pt-2">
+                            <!-- Columna Izquierda (Instituciones) -->
+                            <div class="space-y-3 flex flex-col justify-center">
+                                <button id="inst-pdh" onclick="selectItem('inst', 'pdh')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full">
+                                    <span class="bg-[#db6015] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">A</span>
+                                    La PDH (Nacional)
+                                </button>
+                                <button id="inst-unicef" onclick="selectItem('inst', 'unicef')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full">
+                                    <span class="bg-[#f7be00] text-escolaris-darkblue w-6 h-6 rounded-full flex items-center justify-center text-xs">B</span>
+                                    UNICEF (Mundial)
+                                </button>
+                                <button id="inst-onu" onclick="selectItem('inst', 'onu')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full">
+                                    <span class="bg-escolaris-darkblue text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">C</span>
+                                    La ONU (Global)
+                                </button>
+                            </div>
+
+                            <!-- Columna Derecha (Poderes/Descripciones) -->
+                            <div class="space-y-3 flex flex-col justify-center">
+                                <button id="power-onu" onclick="selectItem('power', 'onu')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full">
+                                    Une a todos los países y formuló la Declaración Universal de los Derechos Humanos.
+                                </button>
+                                <button id="power-pdh" onclick="selectItem('power', 'pdh')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full">
+                                    Vigila que los gobernantes y el Estado guatemalteco cumplan y protejan tus derechos.
+                                </button>
+                                <button id="power-unicef" onclick="selectItem('power', 'unicef')" class="match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full">
+                                    Protege especialmente los derechos de la infancia: salud, educación y recreación de niños.
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback de la Dinámica -->
+                        <div id="match-feedback" class="h-10 text-xs font-bold text-center flex items-center justify-center rounded-xl"></div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 8: JUEGO EDUCATIVO (Ordenar Pasos) -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="7">
+                    <div class="max-w-4xl mx-auto space-y-3">
+                        <div class="text-center">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase block">Actividad 2: Ordenar Pasos 🛠️</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-escolaris-darkblue">¿Cómo reportar una vulneración?</h2>
+                            <p class="text-xs text-gray-500">Toca los tres pasos en el orden lógico correcto (del 1 al 3) para garantizar justicia.</p>
+                        </div>
+
+                        <!-- Panel de Ordenar -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2" id="order-container">
+                            <!-- Opción B (Lógica: Paso 2) -->
+                            <button onclick="clickStep('pdh_step', 2)" id="step-pdh_step" class="bg-white hover:shadow-lg border-2 border-dashed border-gray-200 p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 transition-all duration-300">
+                                <span class="bg-escolaris-yellow/20 text-[#db6015] font-bold text-xs py-1 px-3 rounded-full">¿?</span>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">Acudir con Apoyo</h3>
+                                <p class="text-[11px] text-gray-500">Ir con un adulto de confianza a la oficina de la PDH o reportar al colegio.</p>
+                            </button>
+
+                            <!-- Opción A (Lógica: Paso 1) -->
+                            <button onclick="clickStep('observe_step', 1)" id="step-observe_step" class="bg-white hover:shadow-lg border-2 border-dashed border-gray-200 p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 transition-all duration-300">
+                                <span class="bg-escolaris-yellow/20 text-[#db6015] font-bold text-xs py-1 px-3 rounded-full">¿?</span>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">Detectar el Problema</h3>
+                                <p class="text-[11px] text-gray-500">Darme cuenta de que a mí o a un compañero se nos está negando un derecho básico.</p>
+                            </button>
+
+                            <!-- Opción C (Lógica: Paso 3) -->
+                            <button onclick="clickStep('resolve_step', 3)" id="step-resolve_step" class="bg-white hover:shadow-lg border-2 border-dashed border-gray-200 p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 transition-all duration-300">
+                                <span class="bg-escolaris-yellow/20 text-[#db6015] font-bold text-xs py-1 px-3 rounded-full">¿?</span>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">Recibir Solución</h3>
+                                <p class="text-[11px] text-gray-500">La institución analiza el caso, exige detener el daño y restituye los derechos.</p>
+                            </button>
+                        </div>
+
+                        <div class="flex justify-center gap-4 pt-1">
+                            <span id="order-feedback" class="text-xs font-bold text-center py-2 px-4 rounded-xl min-h-[36px]"></span>
+                            <button onclick="resetOrderGame()" class="hidden id-btn-reset bg-[#993921] hover:bg-[#993921]/90 text-white font-bold text-xs py-1.5 px-4 rounded-xl transition duration-300">Reiniciar Pasos</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 9: APLICACIÓN PRÁCTICA -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="8">
+                    <div class="max-w-4xl mx-auto space-y-4">
+                        <div class="text-center">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase block">Caso de Estudio Cotidiano 🧑‍🏫</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-escolaris-darkblue">El Caso de Valentina</h2>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 shadow-lg border border-gray-100 flex flex-col md:flex-row gap-6 items-center">
+                            <div class="text-5xl">📖👩‍🦯</div>
+                            <div class="space-y-3 flex-1">
+                                <p class="text-gray-700 text-xs md:text-sm leading-relaxed">
+                                    Valentina tiene discapacidad visual y quiere estudiar la primaria en su barrio, pero el centro educativo de su comunidad le indica que "no tienen libros braille ni profesores capacitados" y se niegan a inscribirla.
+                                </p>
+                                <p class="text-xs font-bold text-escolaris-orange">¿Qué acciones institucionales defienden a Valentina?</p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2">
+                                    <button onclick="selectPracticeOption('correct')" class="practice-opt bg-white hover:bg-slate-50 border border-gray-200 p-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 transition duration-300">
+                                        👉 Solicitar apoyo a la PDH para que investiguen la discriminación y garanticen su inclusión.
+                                    </button>
+                                    <button onclick="selectPracticeOption('wrong1')" class="practice-opt bg-white hover:bg-slate-50 border border-gray-200 p-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 transition duration-300">
+                                        👉 Aceptar que no puede estudiar y buscar trabajar desde temprana edad en casa.
+                                    </button>
+                                </div>
+                                <div id="practice-feedback" class="text-xs font-medium p-3 rounded-xl min-h-[40px] hidden transition-all"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 10: REPASO FINAL (3 Preguntas Secuenciales) -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="9">
+                    <div class="max-w-4xl mx-auto space-y-4">
+                        <div class="text-center">
+                            <span class="text-escolaris-orange font-bold text-xs uppercase block">Evaluación Final 📝</span>
+                            <h2 class="text-xl md:text-2xl font-extrabold text-escolaris-darkblue">Demuestra tu Conocimiento</h2>
+                            <p class="text-xs text-gray-500">Contesta correctamente las siguientes tres preguntas del repaso final.</p>
+                        </div>
+
+                        <!-- Tarjeta de Pregunta Activa -->
+                        <div class="bg-white p-5 rounded-2xl shadow-md border border-gray-100 space-y-4">
+                            <!-- Indicador de Pregunta -->
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span id="quiz-question-number" class="text-xs font-extrabold text-escolaris-orange">Pregunta 1 de 3</span>
+                                <span class="text-xs text-slate-400 font-semibold" id="quiz-score">Aciertos: 0/3</span>
+                            </div>
+
+                            <!-- Texto Pregunta -->
+                            <h3 id="quiz-question-text" class="font-extrabold text-sm md:text-base text-escolaris-darkblue">¿Cómo se le llama internacionalmente a la figura del "Defensor del Pueblo"?</h3>
+
+                            <!-- Respuestas -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="quiz-options-container">
+                                <!-- Botones de Opciones Dinámicas -->
+                            </div>
+
+                            <!-- Retroalimentación de Pregunta -->
+                            <div id="quiz-feedback" class="text-xs font-bold p-3 rounded-xl min-h-[36px] hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 11: METACOGNICIÓN -->
+                <div class="slide absolute inset-0 w-full h-full p-8 flex flex-col justify-center slide-transition opacity-0 pointer-events-none" data-index="10">
+                    <div class="max-w-3xl mx-auto space-y-5">
+                        <div class="text-center space-y-1">
+                            <span class="text-escolaris-brick font-bold text-xs uppercase block">Autoevaluación Consciente 🧘‍♂️</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-escolaris-darkblue">¿Cómo evalúas tu aprendizaje de hoy?</h2>
+                            <p class="text-xs text-gray-500">Selecciona el nivel de comprensión que sientes que tienes con los conceptos aprendidos hoy:</p>
+                        </div>
+
+                        <!-- Opciones de Auto-reflexión -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                            <button onclick="selectMetacognition(1)" class="bg-white hover:bg-amber-50/50 border border-slate-200 hover:border-escolaris-yellow p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 shadow-sm transition-all">
+                                <div class="text-3xl">🌱</div>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">Apenas comienzo</h3>
+                                <p class="text-[10px] text-gray-400">Aún me confundo un poco con los roles de las instituciones de DDHH.</p>
+                            </button>
+                            <button onclick="selectMetacognition(2)" class="bg-white hover:bg-amber-50/50 border border-slate-200 hover:border-escolaris-yellow p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 shadow-sm transition-all">
+                                <div class="text-3xl">🌿</div>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">¡Voy entendiendo!</h3>
+                                <p class="text-[10px] text-gray-400">Reconozco a la PDH y a UNICEF sin problemas en casos reales.</p>
+                            </button>
+                            <button onclick="selectMetacognition(3)" class="bg-white hover:bg-amber-50/50 border border-slate-200 hover:border-escolaris-yellow p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 shadow-sm transition-all">
+                                <div class="text-3xl">🌳</div>
+                                <h3 class="font-bold text-xs text-escolaris-darkblue">¡Soy un Experto!</h3>
+                                <p class="text-[10px] text-gray-400">Puedo explicarle a mis compañeros cómo proteger sus Derechos Humanos.</p>
+                            </button>
+                        </div>
+
+                        <!-- Retroalimentación Metacognitiva -->
+                        <div id="meta-feedback" class="text-xs font-semibold p-3 rounded-xl text-center hidden min-h-[36px]"></div>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO -->
+                <div class="slide absolute inset-0 w-full h-full p-6 flex flex-col justify-center items-center slide-transition opacity-0 pointer-events-none" data-index="11">
+                    <div class="max-w-md w-full bg-white rounded-3xl p-6 border-2 border-dashed border-escolaris-yellow shadow-xl text-center space-y-4">
+                        <div class="text-5xl animate-bounce">🏆⭐</div>
+                        <h2 class="text-2xl font-extrabold text-escolaris-darkblue leading-tight">¡Misión Cumplida, Guardián!</h2>
+                        <p class="text-xs text-gray-500">
+                            Has completado con éxito la Lección 9 de Formación Ciudadana. Ahora posees las herramientas digitales e intelectuales necesarias para salvaguardar la dignidad.
+                        </p>
+
+                        <!-- Diploma Digital Escolaris -->
+                        <div class="bg-gradient-to-r from-escolaris-darkblue to-slate-800 text-white rounded-2xl p-4 shadow-inner relative overflow-hidden">
+                            <!-- Patrones Circulares Decorativos -->
+                            <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/5"></div>
+                            
+                            <span class="text-[9px] uppercase tracking-widest text-escolaris-yellow font-extrabold">COLEGIO ONLINE ESCOLARIS</span>
+                            <h3 class="font-bold text-sm tracking-wide mt-1">Sello de Conciencia Cívica</h3>
+                            <p class="text-[10px] text-gray-300 mt-1">Otorgado al estudiante de 5° de Primaria que aprobó con honores la guía interactiva.</p>
+                            
+                            <!-- Botón de Estampado Interactivo -->
+                            <button onclick="stampDiploma(this)" class="mt-3 bg-escolaris-yellow hover:bg-[#db6015] hover:text-white text-escolaris-darkblue font-extrabold text-xs py-1.5 px-4 rounded-full transition duration-300 shadow">
+                                ¡Obtener mi Sello! 🎯
+                            </button>
+                            <div id="stamp-area" class="mt-2 text-xs font-extrabold text-yellow-300 hidden">✓ SELLO COMPLETADO: Guardián de DDHH 🎖️</div>
+                        </div>
+
+                        <!-- Botón de Reinicio -->
+                        <button onclick="restartGuide()" class="text-[10px] text-escolaris-darkblue font-bold underline block mx-auto hover:text-escolaris-orange">Volver a iniciar la guía</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Botones de Navegación Lateral (Única Vía de Desplazamiento Permitida) -->
+        <div class="absolute inset-y-0 left-0 flex items-center pl-2 z-20 pointer-events-none">
+            <button id="nav-btn-prev" onclick="changeSlide(-1)" class="w-12 h-12 rounded-full bg-[#244b5a] hover:bg-[#db6015] active:bg-[#993921] text-white flex items-center justify-center font-bold text-xl transition-all shadow-lg pointer-events-auto transform hover:scale-110 active:scale-95 disabled:opacity-30 disabled:pointer-events-none" disabled>
+                ⬅️
+            </button>
+        </div>
+        <div class="absolute inset-y-0 right-0 flex items-center pr-2 z-20 pointer-events-none">
+            <button id="nav-btn-next" onclick="changeSlide(1)" class="w-12 h-12 rounded-full bg-[#244b5a] hover:bg-[#db6015] active:bg-[#993921] text-white flex items-center justify-center font-bold text-xl transition-all shadow-lg pointer-events-auto transform hover:scale-110 active:scale-95 disabled:opacity-30 disabled:pointer-events-none">
+                ➡️
+            </button>
+        </div>
+
+        <!-- Barra de Progreso Inferior -->
+        <footer class="bg-slate-50 border-t border-slate-200 px-6 py-2 flex justify-between items-center z-10 text-xs">
+            <div class="flex items-center space-x-2">
+                <span class="text-slate-400 font-medium">Progreso:</span>
+                <span id="slide-progress-text" class="font-bold text-escolaris-darkblue">Diapositiva 1 de 12</span>
+            </div>
+            <!-- Barra Visual de Carga -->
+            <div class="w-1/2 bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="slide-progress-bar" class="bg-gradient-to-r from-[#db6015] to-[#f7be00] h-full transition-all duration-300" style="width: 8.33%;"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // === LÓGICA DE NAVEGACIÓN ENTRE DIAPOSITIVAS ===
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('nav-btn-prev');
+        const nextBtn = document.getElementById('nav-btn-next');
+        const progressText = document.getElementById('slide-progress-text');
+        const progressBar = document.getElementById('slide-progress-bar');
+
+        function updateNavigation() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+
+            // Control de visibilidad de botones laterales
+            prevBtn.disabled = (currentSlide === 0);
+            nextBtn.disabled = (currentSlide === slides.length - 1);
+
+            // Actualización del pie de progreso
+            progressText.textContent = `Diapositiva ${currentSlide + 1} de ${slides.length}`;
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        function changeSlide(direction) {
+            currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + direction));
+            updateNavigation();
+        }
+
+        function restartGuide() {
+            currentSlide = 0;
+            updateNavigation();
+            resetAllGames();
+        }
+
+        // === DIAPOSITIVA 3: CONOCIMIENTOS PREVIOS ===
+        function revealActivationFeedback(type) {
+            const fb = document.getElementById('activation-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-amber-50', 'text-[#993921]');
+            
+            if (type === 'correct') {
+                fb.classList.add('bg-emerald-50', 'text-emerald-700');
+                fb.innerHTML = "<strong>¡Excelente análisis!</strong> Efectivamente, todos los miembros de la comunidad escolar y el Estado deben colaborar activamente para que el entorno sea inclusivo.";
+            } else {
+                fb.classList.add('bg-amber-50', 'text-[#993921]');
+                fb.innerHTML = "<strong>Inténtalo de nuevo.</strong> Recuerda que los derechos no son opcionales ni individuales, sino una garantía de dignidad colectiva.";
+            }
+        }
+
+        // === DIAPOSITIVA 4: TARJETAS VOLTEABLES (PALABRAS CLAVE) ===
+        function flipCard(cardContainer) {
+            const inner = cardContainer.querySelector('.flip-card-inner');
+            inner.classList.toggle('flipped');
+        }
+
+        // === DIAPOSITIVA 6: MAPA INTERACTIVO ===
+        const explorationData = {
+            escuela: {
+                title: "🏫 La Escuela del Barrio",
+                text: "Es el espacio primordial donde ejerces tu derecho a la educación. Los directores y docentes tienen la obligación de brindarte un ambiente seguro, libre de acoso o exclusión."
+            },
+            pdh_office: {
+                title: "🏢 Oficina de la PDH",
+                text: "Vigila de manera continua que no se vulneren tus derechos cívicos y vela por que el Estado cumpla las leyes. En Guatemala, cualquier niño puede denunciar libremente ante ellos."
+            },
+            hogar: {
+                title: "🏡 Tu Hogar y Comunidad",
+                text: "Tus padres y la vecindad deben garantizarte alimentación, vivienda y espacios seguros para recreación. Si hay vulnerabilidad, el Estado debe respaldar a tu familia."
+            }
+        };
+
+        function exploreFeature(featureKey) {
+            const titleEl = document.getElementById('explore-title');
+            const textEl = document.getElementById('explore-text');
+            const data = explorationData[featureKey];
+            
+            titleEl.textContent = data.title;
+            textEl.textContent = data.text;
+        }
+
+        // === DIAPOSITIVA 7: JUEGO DE RELACIONAR (MATCHING GAME) ===
+        let selectedInst = null;
+        let selectedPower = null;
+        const matches = {
+            pdh: 'pdh',
+            unicef: 'unicef',
+            onu: 'onu'
+        };
+        const matchedPairs = new Set();
+
+        function selectItem(columnType, key) {
+            const matchFb = document.getElementById('match-feedback');
+            matchFb.classList.remove('bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-[#993921]');
+            matchFb.textContent = "";
+
+            if (columnType === 'inst') {
+                if (matchedPairs.has(key)) return;
+                // Deseleccionar previa de la columna si existía
+                if (selectedInst) {
+                    document.getElementById(`inst-${selectedInst}`).classList.remove('glow-active', 'border-escolaris-orange');
+                }
+                selectedInst = key;
+                document.getElementById(`inst-${key}`).classList.add('glow-active', 'border-escolaris-orange');
+            } else {
+                if (matchedPairs.has(key)) return;
+                // Deseleccionar previa de la columna si existía
+                if (selectedPower) {
+                    document.getElementById(`power-${selectedPower}`).classList.remove('glow-active', 'border-escolaris-darkblue');
+                }
+                selectedPower = key;
+                document.getElementById(`power-${key}`).classList.add('glow-active', 'border-escolaris-darkblue');
+            }
+
+            // Si ambos son elegidos, verificar correspondencia
+            if (selectedInst && selectedPower) {
+                if (matches[selectedInst] === selectedPower) {
+                    // Par Correcto
+                    matchedPairs.add(selectedInst);
+                    document.getElementById(`inst-${selectedInst}`).className = "match-card bg-emerald-100 border-2 border-emerald-500 text-emerald-800 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full cursor-not-allowed";
+                    document.getElementById(`power-${selectedPower}`).className = "match-card bg-emerald-100 border-2 border-emerald-500 text-emerald-800 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full cursor-not-allowed";
+                    
+                    matchFb.classList.add('bg-emerald-50', 'text-emerald-700');
+                    matchFb.textContent = "¡Par correcto! Sigue vinculando las demás.";
+
+                    selectedInst = null;
+                    selectedPower = null;
+
+                    if (matchedPairs.size === 3) {
+                        matchFb.textContent = "🎉 ¡Felicidades! Lograste relacionar todas las instituciones correctamente.";
+                    }
+                } else {
+                    // Par Incorrecto
+                    matchFb.classList.add('bg-red-50', 'text-[#993921]');
+                    matchFb.textContent = "Inténtalo de nuevo. Esa institución tiene otra función.";
+                    
+                    // Reset visual
+                    setTimeout(() => {
+                        if (selectedInst) {
+                            document.getElementById(`inst-${selectedInst}`).classList.remove('glow-active', 'border-escolaris-orange');
+                        }
+                        if (selectedPower) {
+                            document.getElementById(`power-${selectedPower}`).classList.remove('glow-active', 'border-escolaris-darkblue');
+                        }
+                        selectedInst = null;
+                        selectedPower = null;
+                    }, 1000);
+                }
+            }
+        }
+
+        // === DIAPOSITIVA 8: JUEGO ORDENAR PASOS ===
+        let currentExpectedStep = 1;
+        let selectedStepsCount = 0;
+        const correctSequence = {
+            observe_step: 1,
+            pdh_step: 2,
+            resolve_step: 3
+        };
+
+        function clickStep(stepId, correctPos) {
+            const btn = document.getElementById(`step-${stepId}`);
+            const feedback = document.getElementById('order-feedback');
+            const badge = btn.querySelector('span');
+
+            feedback.classList.remove('bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-[#993921]');
+
+            if (correctPos === currentExpectedStep) {
+                // Paso Correcto
+                badge.textContent = `Paso ${currentExpectedStep}`;
+                badge.className = "bg-emerald-500 text-white font-bold text-xs py-1 px-3 rounded-full";
+                btn.className = "bg-emerald-50 hover:shadow-lg border-2 border-emerald-500 p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 transition-all duration-300 pointer-events-none";
+                
+                feedback.classList.add('bg-emerald-50', 'text-emerald-700');
+                feedback.textContent = `¡Excelente! Has definido el Paso ${currentExpectedStep}`;
+                
+                currentExpectedStep++;
+                selectedStepsCount++;
+
+                if (selectedStepsCount === 3) {
+                    feedback.textContent = "🎉 ¡Perfecto! Dominas los pasos institucionales del reporte.";
+                    document.querySelector('.id-btn-reset').classList.remove('hidden');
+                }
+            } else {
+                // Paso Incorrecto o fuera de turno
+                feedback.classList.add('bg-red-50', 'text-[#993921]');
+                feedback.textContent = `¡No es el orden correcto! Revisa la lógica y vuelve a intentarlo.`;
+            }
+        }
+
+        function resetOrderGame() {
+            currentExpectedStep = 1;
+            selectedStepsCount = 0;
+            const container = document.getElementById('order-container');
+            const feedback = document.getElementById('order-feedback');
+            feedback.textContent = "";
+            document.querySelector('.id-btn-reset').classList.add('hidden');
+
+            const stepsData = [
+                { id: 'pdh_step', step: 2, title: 'Acudir con Apoyo', desc: 'Ir con un adulto de confianza a la oficina de la PDH o reportar al colegio.' },
+                { id: 'observe_step', step: 1, title: 'Detectar el Problema', desc: 'Darme cuenta de que a mí o a un compañero se nos está negando un derecho básico.' },
+                { id: 'resolve_step', step: 3, title: 'Recibir Solución', desc: 'La institución analiza el caso, exige detener el daño y restituye los derechos.' }
+            ];
+
+            // Re-renderizado de botones para resetear estados
+            container.innerHTML = "";
+            stepsData.forEach(item => {
+                container.innerHTML += `
+                    <button onclick="clickStep('${item.id}', ${item.step})" id="step-${item.id}" class="bg-white hover:shadow-lg border-2 border-dashed border-gray-200 p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 transition-all duration-300">
+                        <span class="bg-escolaris-yellow/20 text-[#db6015] font-bold text-xs py-1 px-3 rounded-full">¿?</span>
+                        <h3 class="font-bold text-xs text-escolaris-darkblue">${item.title}</h3>
+                        <p class="text-[11px] text-gray-500">${item.desc}</p>
+                    </button>
+                `;
+            });
+        }
+
+        // === DIAPOSITIVA 9: CASO PRÁCTICO ===
+        function selectPracticeOption(type) {
+            const fb = document.getElementById('practice-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-[#993921]');
+
+            if (type === 'correct') {
+                fb.classList.add('bg-emerald-50', 'text-emerald-700');
+                fb.innerHTML = "<strong>¡Felicidades, es correcto!</strong> Acudir a la Procuraduría de los Derechos Humanos (PDH) garantiza que se investiguen estas acciones discriminatorias de exclusión estudiantil.";
+            } else {
+                fb.classList.add('bg-red-50', 'text-[#993921]');
+                fb.innerHTML = "<strong>Inténtalo de nuevo.</strong> Abandonar la educación perjudica de por vida a Valentina. Busca siempre una alternativa legal e institucional.";
+            }
+        }
+
+        // === DIAPOSITIVA 10: REPASO FINAL SEQUENTIAL QUIZ ===
+        let quizIdx = 0;
+        let quizScore = 0;
+        const quizData = [
+            {
+                q: "¿Cómo se le llama internacionalmente a la figura del 'Defensor del Pueblo'?",
+                opts: ["A) Fiscal Nacional", "B) Ombudsman", "C) Magistrado"],
+                correct: 1,
+                hint: "Es un término extranjero muy popular en las Naciones Unidas."
+            },
+            {
+                q: "¿Cuál es el rol principal de UNICEF en la sociedad actual?",
+                opts: ["A) Promover leyes comerciales", "B) Proteger la salud y educación infantil", "C) Manejar el sistema de transporte"],
+                correct: 1,
+                hint: "Está especialmente enfocado en los niños, niñas y jóvenes."
+            },
+            {
+                q: "¿La PDH puede enjuiciar a un ciudadano de forma directa?",
+                opts: ["A) No, ellos investigan, vigilan y recomiendan soluciones", "B) Sí, tienen sus propias prisiones privadas"],
+                correct: 0,
+                hint: "Tienen un rol de fiscalización y recomendación moral y legal, no penal directa."
+            }
+        ];
+
+        function renderQuiz() {
+            const numEl = document.getElementById('quiz-question-number');
+            const textEl = document.getElementById('quiz-question-text');
+            const optsContainer = document.getElementById('quiz-options-container');
+            const scoreEl = document.getElementById('quiz-score');
+            const fb = document.getElementById('quiz-feedback');
+
+            fb.classList.add('hidden');
+            scoreEl.textContent = `Aciertos: ${quizScore}/3`;
+
+            if (quizIdx < quizData.length) {
+                const currentQuiz = quizData[quizIdx];
+                numEl.textContent = `Pregunta ${quizIdx + 1} de 3`;
+                textEl.textContent = currentQuiz.q;
+                
+                optsContainer.innerHTML = "";
+                currentQuiz.opts.forEach((opt, idx) => {
+                    optsContainer.innerHTML += `
+                        <button onclick="submitQuizAnswer(${idx})" class="quiz-opt-btn bg-white hover:bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 transition duration-300">
+                            ${opt}
+                        </button>
+                    `;
+                });
+            } else {
+                numEl.textContent = "¡Repaso Concluido!";
+                textEl.textContent = "Has completado la evaluación de la lección.";
+                optsContainer.innerHTML = `
+                    <button onclick="resetQuiz()" class="bg-escolaris-orange hover:bg-escolaris-orange/90 text-white font-bold py-2.5 px-6 rounded-xl mx-auto block transition duration-300">
+                        Volver a evaluar
+                    </button>
+                `;
+            }
+        }
+
+        function submitQuizAnswer(selectedIdx) {
+            const currentQuiz = quizData[quizIdx];
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-[#993921]');
+
+            if (selectedIdx === currentQuiz.correct) {
+                quizScore++;
+                fb.classList.add('bg-emerald-50', 'text-emerald-700');
+                fb.textContent = "¡Excelente respuesta! Correcto.";
+                setTimeout(() => {
+                    quizIdx++;
+                    renderQuiz();
+                }, 1500);
+            } else {
+                fb.classList.add('bg-red-50', 'text-[#993921]');
+                fb.textContent = `Incorrecto. Pista: ${currentQuiz.hint} ¡Intenta otra opción!`;
+            }
+        }
+
+        function resetQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        // === DIAPOSITIVA 11: METACOGNICIÓN ===
+        function selectMetacognition(stars) {
+            const fb = document.getElementById('meta-feedback');
+            fb.classList.remove('hidden', 'bg-sky-50', 'text-[#244b5a]');
+            fb.classList.add('bg-sky-50', 'text-[#244b5a]');
+
+            if (stars === 1) {
+                fb.innerHTML = "<strong>¡No te preocupes!</strong> El aprendizaje digital es un proceso continuo. Puedes repasar la guía las veces que gustes para afianzar tus ideas.";
+            } else if (stars === 2) {
+                fb.innerHTML = "<strong>¡Excelente trabajo!</strong> Tienes bases muy sólidas sobre cómo operan las garantías ciudadanas en tu entorno social.";
+            } else {
+                fb.innerHTML = "<strong>¡Eres asombroso(a)!</strong> Tu comprensión es ejemplar. Comparte tu entusiasmo cívico con el resto de la comunidad virtual.";
+            }
+        }
+
+        // === DIAPOSITIVA 12: CIERRE Y RECONOCIMIENTO ===
+        function stampDiploma(btn) {
+            btn.classList.add('hidden');
+            document.getElementById('stamp-area').classList.remove('hidden');
+        }
+
+        // === RESET GLOBAL ===
+        function resetAllGames() {
+            // Reset Diapositiva 3
+            document.getElementById('activation-feedback').classList.add('hidden');
+            // Reset Diapositiva 7
+            matchedPairs.clear();
+            selectedInst = null;
+            selectedPower = null;
+            document.getElementById('match-feedback').textContent = "";
+            document.getElementById('match-feedback').className = "h-10 text-xs font-bold text-center flex items-center justify-center rounded-xl";
+            document.getElementById('inst-pdh').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full";
+            document.getElementById('inst-unicef').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full";
+            document.getElementById('inst-onu').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-bold flex items-center gap-3 shadow w-full";
+            document.getElementById('power-onu').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full";
+            document.getElementById('power-pdh').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full";
+            document.getElementById('power-unicef').className = "match-card bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 p-3 rounded-xl text-xs md:text-sm font-medium text-left shadow w-full";
+            // Reset Diapositiva 8
+            resetOrderGame();
+            // Reset Diapositiva 9
+            document.getElementById('practice-feedback').classList.add('hidden');
+            // Reset Diapositiva 10
+            resetQuiz();
+            // Reset Diapositiva 11
+            document.getElementById('meta-feedback').classList.add('hidden');
+            // Reset Diapositiva 12
+            document.getElementById('stamp-area').classList.add('hidden');
+            document.querySelector('#stamp-area').previousElementSibling.classList.remove('hidden');
+        }
+
+        // Inicializar el renderizado inicial al cargar
+        window.onload = function () {
+            updateNavigation();
+            renderQuiz();
+        }
+    </script>
+</body>
+</html>
